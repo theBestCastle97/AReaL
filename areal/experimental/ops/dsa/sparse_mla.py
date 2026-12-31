@@ -142,7 +142,7 @@ class SparseMLA(torch.autograd.Function):
         scaling = ctx.scaling
 
         # G11r: pure-pytorch fallback when AREAL_SPARSE_MLA_PYTORCH_BWD=1.
-        # Used to bypass the L20X TileLang bwd kernel NaN bug while we figure
+        # Used to bypass the TileLang bwd kernel NaN bug while we figure
         # out the kernel cache invalidation problem.
         if os.environ.get("AREAL_SPARSE_MLA_PYTORCH_BWD", "0") == "1":
             tl_dq, tl_dkv = _pytorch_sparse_mla_bwd(
